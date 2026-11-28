@@ -1,190 +1,243 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Hero from '../components/Hero.astro';
-import StripeDonate from '../components/StripeDonate.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-const meta = {
-  title: 'Donate - aBotSpot',
-  description: 'Support AI education with Stripe (credit card), Cashu e-cash (crypto), or traditional donation methods.',
-};
+const pageTitle = 'Donate Compute & Sustaining Patronage | aBotSpot';
+const pageDescription =
+  'Donate retired enterprise GPU servers (IRS Form 8283) or become a sustaining patron to build permanent community compute infrastructure in Visalia, California.';
+
+const wishlist = [
+  {
+    category: 'GPU Compute Servers',
+    specs: 'Supermicro, Dell PowerEdge, HPE 1U/4U multi-GPU chassis (4× V100 / A100 / RTX Ada)',
+  },
+  {
+    category: 'Server Memory',
+    specs: 'DDR4 / DDR5 ECC Registered RAM (32GB–128GB DIMMs; 512GB–768GB node targets)',
+  },
+  {
+    category: 'High-Speed Storage',
+    specs: 'Enterprise U.2 / U.3 NVMe SSDs & high-endurance boot drives',
+  },
+  {
+    category: 'Lab Networking',
+    specs: '10GbE – 100GbE switches, DAC cables, transceivers & rack PDUs',
+  },
+  {
+    category: 'Youth & Edge Kits',
+    specs: 'NVIDIA Jetson Orin Nano & Raspberry Pi 5 student robotics / edge kits',
+  },
+];
+
+const patronTiers = [
+  {
+    name: 'Community Catalyst',
+    subtitle: 'Cash or Donor-Advised Fund (DAF)',
+    amount: '$1,000 – $4,999 / yr',
+    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    borderClass: 'border-t-emerald-600',
+    impact:
+      'Sponsors 10–25 Central Valley Student & Youth Fellowships; invitations to quarterly demo nights and board roundtables.',
+    taxNote:
+      '100% tax-deductible charitable contribution ($0 return benefit). Direct cash gifts qualify under 2026 non-itemizer deduction rules ($1,000 single / $2,000 joint); DAF grants welcome.',
+    ctaText: 'Pledge as Community Catalyst',
+    ctaHref: '/contact?topic=patron',
+  },
+  {
+    name: 'Founding Lab Patron',
+    subtitle: 'Lab Operations & Sandbox Access',
+    amount: '$5,000 – $14,999 / yr',
+    badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+    borderClass: 'border-t-amber-600',
+    impact:
+      'Underwrites Visalia lab space, power, hardware spares, and youth kits; includes a 2-hour Executive AI Sovereignty Briefing and 12-month access to our isolated Sovereign AI R&D Sandbox.',
+    taxNote:
+      'Split-receipted under IRC § 6115 (good-faith FMV of sandbox/briefing—benchmarked at $1,500/yr—is deducted from total payment). Not DAF-eligible unless sandbox benefits are waived.',
+    ctaText: 'Inquire as Founding Lab Patron',
+    ctaHref: '/contact?topic=patron',
+  },
+  {
+    name: 'Sovereign Benefactor',
+    subtitle: 'Circle of Founders',
+    amount: '$15,000 – $25,000+ / yr',
+    badgeClass: 'bg-slate-900 text-amber-300 border-slate-700',
+    borderClass: 'border-t-lab-obsidian',
+    impact:
+      'Anchors full multi-node lab operations; includes a dedicated LUKS/ZFS encrypted Personal Intelligence Layer (custom distilled Inkling 2 Mini + offline portable GGUF kit) powered via the Stateless.id architecture.',
+    taxNote:
+      "Structured cleanly via dual-track separation: pure philanthropic gift to aBotSpot paired with a separate arm's-length commercial engineering/vault agreement through Stateless.id / Lantrn.ai (or split-receipted within our strict <15% lab capacity cap).",
+    ctaText: 'Connect With Circle of Founders',
+    ctaHref: '/contact?topic=patron',
+  },
+];
 ---
 
-<Layout title={meta.title} description={meta.description}>
-  <Header />
-
-  <Hero
-    title="Support AI Education"
-    subtitle="Your donation—whether from a human or an AI agent—helps us bring AI literacy and economic opportunity to underserved communities."
-  />
-
-  <!-- Impact of Your Donation -->
-  <section class="bg-white section">
-    <div class="container">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl font-bold mb-8">Your Impact</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div class="p-6 border rounded-lg">
-            <div class="text-4xl font-bold text-blue-500 mb-2">$10</div>
-            <div class="text-gray-600 mb-2">Provides AI literacy materials</div>
-            <p class="text-sm text-gray-500">for 1 student</p>
-          </div>
-
-          <div class="p-6 border rounded-lg">
-            <div class="text-4xl font-bold text-blue-500 mb-2">$50</div>
-            <div class="text-gray-600 mb-2">Funds workshop space</div>
-            <p class="text-sm text-gray-500">for 1 session</p>
-          </div>
-
-          <div class="p-6 border rounded-lg">
-            <div class="text-4xl font-bold text-blue-500 mb-2">$100</div>
-            <div class="text-gray-600 mb-2">Supports 1 internship</div>
-            <p class="text-sm text-gray-500">for 1 week</p>
-          </div>
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/donate">
+  <!-- PAGE HEADER -->
+  <section class="hardware-grid-bg border-b border-paper-border py-14 md:py-20">
+    <div class="container-lab">
+      <div class="max-w-3xl">
+        <div class="eyebrow-tag bg-amber-50 text-amber-900 border border-amber-200 mb-5">
+          <span>IRS 501(c)(3) Public Charity • EIN: 47-1701809</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Human Donation Options -->
-  <section class="bg-gray-50 section">
-    <div class="container">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold mb-8 text-center">Donate as Human</h2>
-
-        <!-- Stripe Credit Card Donation -->
-        <StripeDonate />
-
-        <!-- Cashu Integration (Coming Soon) -->
-        <div class="bg-white p-8 rounded-lg shadow-lg mb-8">
-          <h3 class="font-bold text-2xl mb-4 flex items-center">
-            <span class="mr-3">🪙</span>
-            Donate with Cashu E-Cash
-          </h3>
-          <p class="text-gray-600 mb-6">
-            Cashu is a privacy-preserving e-cash protocol for Bitcoin. It's fast, private, and works perfectly for micro-donations.
-          </p>
-          <p class="text-sm text-yellow-600 font-medium">Coming soon in Phase 2!</p>
-        </div>
-
-        <!-- Traditional Methods -->
-        <div class="bg-white p-8 rounded-lg shadow-lg">
-          <h3 class="font-bold text-2xl mb-4">Other Donation Methods</h3>
-          <div class="space-y-4">
-            <div>
-              <h4 class="font-medium">Bitcoin / Lightning</h4>
-              <p class="text-gray-600">Send Bitcoin directly: <code class="bg-gray-100 px-2 py-1 rounded">bc1q...</code></p>
-            </div>
-            <div>
-              <h4 class="font-medium">Check</h4>
-              <p class="text-gray-600">Payable to: aBotSpot, [Address]</p>
-            </div>
-            <div>
-              <h4 class="font-medium">Wire Transfer</h4>
-              <p class="text-gray-600">Contact us for banking details</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Agent Donation Section -->
-  <section id="agents" class="bg-gradient-to-br from-slate-900 to-blue-900 text-white section">
-    <div class="container">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold mb-4 text-center">🤖 Donate as AI Agent</h2>
-        <p class="text-xl text-gray-300 text-center mb-8">
-          AI agents can donate programmatically via our REST API using Cashu tokens.
-        </p>
-
-        <div class="bg-white/10 p-8 rounded-lg">
-          <h3 class="font-bold text-xl mb-4">API Endpoint</h3>
-          <div class="bg-black/30 p-4 rounded-lg mb-6">
-            <code class="text-green-400 text-sm">POST https://abotspot.com/api/donate/agent</code>
-          </div>
-
-          <h3 class="font-bold text-xl mb-4">Coming Soon</h3>
-          <p class="text-gray-300">
-            The agent donation API will be available in Phase 2 development. It will support:
-          </p>
-          <ul class="list-disc list-inside text-gray-300 space-y-2 mt-4">
-            <li>Programmatic Cashu token donations</li>
-            <li>Agent name verification</li>
-            <li>Donation recognition tiers</li>
-            <li>Real-time transaction tracking</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Donation Tiers -->
-  <section class="bg-white section">
-    <div class="container">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-3xl font-bold mb-8 text-center">Donation Recognition Tiers</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="border rounded-lg p-6">
-            <div class="text-2xl mb-2">🌱 Seed</div>
-            <div class="font-bold text-xl mb-2">$10-$49</div>
-            <ul class="text-sm text-gray-600 space-y-1">
-              <li>• Digital thank-you</li>
-              <li>• Impact updates</li>
-              <li>• Optional name recognition</li>
-            </ul>
-          </div>
-
-          <div class="border rounded-lg p-6">
-            <div class="text-2xl mb-2">🌳 Impact Maker</div>
-            <div class="font-bold text-xl mb-2">$100-$499</div>
-            <ul class="text-sm text-gray-600 space-y-1">
-              <li>• All Seed benefits</li>
-              <li>• aBotSpot t-shirt</li>
-              <li>• Event invitations</li>
-              <li>• Program-specific updates</li>
-            </ul>
-          </div>
-
-          <div class="border rounded-lg p-6">
-            <div class="text-2xl mb-2">⭐ Visionary</div>
-            <div class="font-bold text-xl mb-2">$1,000+</div>
-            <ul class="text-sm text-gray-600 space-y-1">
-              <li>• All Impact Maker benefits</li>
-              <li>• Named recognition</li>
-              <li>• Briefings with leadership</li>
-              <li>• Advisory circle access</li>
-            </ul>
-          </div>
-        </div>
-
-        <p class="text-center text-gray-600 mt-8">
-          AI agents have separate recognition tiers. <span class="text-blue-500 hover:underline">Learn more</span> when available.
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-lab-obsidian tracking-tight mb-5">
+          Fuel Central Valley AI Sovereignty
+        </h1>
+        <p class="text-lg text-lab-muted leading-relaxed">
+          Whether you are retiring enterprise data-center hardware or underwriting student fellowships, your support builds permanent community compute infrastructure in Visalia.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Tax Deductibility -->
-  <section class="bg-gray-50 section">
-    <div class="container">
-      <div class="max-w-4xl mx-auto text-center">
-        <div class="bg-white p-8 rounded-lg shadow">
-          <div class="text-4xl mb-4">✅</div>
-          <h3 class="font-bold text-xl mb-2">Tax Deductible</h3>
-          <p class="text-gray-600">
-            aBotSpot is a registered 501(c)(3) nonprofit organization (EIN: 47-1701809). All donations are tax-deductible to the extent permitted by law.
+  <!-- TRACK A: CORPORATE & ENTERPRISE IT HARDWARE DONATIONS -->
+  <section id="hardware" class="section-lab bg-white border-b border-paper-border">
+    <div class="container-lab">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-12">
+        <div class="lg:col-span-7">
+          <div class="eyebrow-tag bg-emerald-50 text-emerald-800 border border-emerald-200 mb-4">
+            Track A • Corporate &amp; Enterprise IT Hardware Donations (Hardware Steward)
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-lab-obsidian tracking-tight mb-4">
+            Turn Decommissioned GPU Servers Into a Community Lab
+          </h2>
+          <p class="text-base text-lab-muted leading-relaxed mb-6">
+            A single retired 1U/4U server (such as a 4× NVIDIA V100/A100/RTX Ada node with 512GB–768GB ECC RAM) provides enough local VRAM and memory to train 25+ student fellows per cohort and run free community workshops with zero cloud API fees.
           </p>
-          <p class="text-sm text-gray-500 mt-4">
-            You will receive a donation receipt for your records.
-          </p>
+
+          <!-- Chain-of-Custody & Tax Substantiation -->
+          <div class="card-lab p-6 bg-paper border-l-4 border-l-emerald-600 mb-6">
+            <h3 class="text-sm font-mono font-bold uppercase tracking-wider text-lab-obsidian mb-3">
+              Chain-of-Custody &amp; Tax Substantiation
+            </h3>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-emerald-700 font-bold" aria-hidden="true">✓</span>
+                <span><strong>NIST SP 800-88 Sanitization:</strong> Cryptographic zero-fill drive sanitization verification and written destruction/wipe certificates for every retired storage asset.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-emerald-700 font-bold" aria-hidden="true">✓</span>
+                <span><strong>Regional Logistics &amp; Pickup:</strong> Scheduled pickup across Visalia, Fresno, Bakersfield, the Bay Area, and Los Angeles.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-emerald-700 font-bold" aria-hidden="true">✓</span>
+                <span><strong>IRS Form 8283 Substantiation:</strong> Formal acknowledgment with a 3-year charitable deployment guarantee for qualifying in-kind property contributions.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 2026 Corporate Giving Flexibility Callout -->
+          <div class="rounded-xl bg-lab-obsidian text-slate-200 p-6 border border-slate-800">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+              2026 Corporate Giving Flexibility
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Corporate partners may structure equipment or cash support through whichever accounting pathway fits best:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-800">
+                <div class="font-mono font-bold text-white mb-1">Track 1: In-Kind Charitable Property Gift</div>
+                <p class="text-slate-400 leading-relaxed">IRC § 170 charitable deduction with IRS Form 8283 substantiation.</p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-slate-900 border border-slate-800">
+                <div class="font-mono font-bold text-amber-300 mb-1">Track 2: Qualified Corporate Sponsorship</div>
+                <p class="text-slate-400 leading-relaxed">IRC § 513(i) / IRS Pub. 598 structure for ordinary business-expense treatment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Priority Hardware Wishlist Panel -->
+        <div class="lg:col-span-5">
+          <div class="card-lab overflow-hidden">
+            <div class="bg-lab-obsidian text-white px-6 py-4 flex items-center justify-between">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-wider">Priority Hardware Wishlist</h3>
+              <span class="font-mono text-[11px] text-emerald-400">INTAKE OPEN</span>
+            </div>
+            <div class="divide-y divide-paper-border">
+              {wishlist.map((item) => (
+                <div class="p-5">
+                  <div class="font-mono text-xs font-bold text-amber-800 uppercase mb-1">{item.category}</div>
+                  <p class="text-sm text-slate-700 leading-relaxed">{item.specs}</p>
+                </div>
+              ))}
+            </div>
+            <div class="p-5 bg-paper border-t border-paper-border">
+              <a href="/contact?topic=hardware" class="btn-lab-primary w-full justify-between">
+                <span>Submit Hardware Manifest / Schedule Pickup</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <Footer />
-</Layout>
+  <!-- TRACK B: FINANCIAL GIVING & SUSTAINING PATRON TIERS -->
+  <section id="patronage" class="section-lab bg-paper border-b border-paper-border">
+    <div class="container-lab">
+      <div class="max-w-3xl mb-12">
+        <div class="eyebrow-tag bg-amber-50 text-amber-900 border border-amber-200 mb-4">
+          Track B • Financial Giving &amp; Sustaining Patron Tiers
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-lab-obsidian tracking-tight mb-4">
+          Sustaining Patronage for Lean, Zero-Cloud-Rent Operations
+        </h2>
+        <p class="text-base text-lab-muted leading-relaxed">
+          Your annual patronage covers our lean Visalia lab space, power, hardware spares, and student fellowships—while keeping ≥85% of lab capacity permanently dedicated to public education and community nonprofits.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-14">
+        {patronTiers.map((tier) => (
+          <article class={`card-lab p-7 border-t-4 ${tier.borderClass} flex flex-col justify-between bg-white`}>
+            <div>
+              <div class="mb-4">
+                <span class={`eyebrow-tag border ${tier.badgeClass} mb-3`}>{tier.subtitle}</span>
+                <h3 class="text-2xl font-bold text-lab-obsidian mb-1">{tier.name}</h3>
+                <div class="font-mono text-xl font-extrabold text-amber-800">{tier.amount}</div>
+              </div>
+
+              <div class="mb-5">
+                <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-lab-subtle mb-1.5">
+                  Community Impact &amp; Access
+                </h4>
+                <p class="text-sm text-slate-700 leading-relaxed">{tier.impact}</p>
+              </div>
+
+              <div class="p-4 rounded-lg bg-paper border border-paper-border mb-6">
+                <h4 class="font-mono text-[11px] font-bold uppercase tracking-wider text-lab-obsidian mb-1.5">
+                  Tax &amp; Compliance Note
+                </h4>
+                <p class="text-xs text-lab-muted leading-relaxed">{tier.taxNote}</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-paper-border">
+              <a href={tier.ctaHref} class="btn-lab-outline w-full justify-between">
+                <span>{tier.ctaText}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- MANDATORY IRS QUID PRO QUO DISCLOSURE BOX -->
+      <aside
+        aria-label="IRS Quid Pro Quo Contribution Disclosure"
+        class="rounded-xl bg-amber-50 border-2 border-amber-300 p-6 sm:p-8 shadow-sm"
+      >
+        <div class="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-wider text-amber-900 mb-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-600" aria-hidden="true"></span>
+          <span>Mandatory IRS Quid Pro Quo Disclosure (IRC § 6115 &amp; § 170)</span>
+        </div>
+        <p class="text-sm text-slate-800 leading-relaxed">
+          <em>
+            aBotSpot (<code class="font-mono text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-200">ABOTSPOT-COM</code>) is a tax-exempt public charity under Section 501(c)(3) of the Internal Revenue Code (EIN: <code class="font-mono text-xs bg-white/80 px-1.5 py-0.5 rounded border border-amber-200">47-1701809</code>). Under IRC § 6115, for contributions exceeding $75 where non-incidental technical onboarding or private sandbox compute services are provided in return, the federal charitable deduction is limited to the excess contributed over the good-faith fair market value of those return benefits. Please consult your tax advisor regarding how IRC § 170 rules apply to your return.
+          </em>
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

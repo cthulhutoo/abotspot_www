@@ -1,86 +1,145 @@
 ---
-const currentPage = Astro.url.pathname;
+const rawPath = Astro.url.pathname.replace(/\.html$/, '');
+const currentPath = rawPath === '' ? '/' : rawPath;
+
+const navLinks = [
+  { label: 'Mission', href: '/' },
+  { label: 'Programs', href: '/programs' },
+  { label: 'Donate & Hardware', href: '/donate' },
+  { label: 'Governance', href: '/governance' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
 ---
 
-<header class="bg-white/95 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-  <div class="container">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo -->
-      <a href="/" class="flex items-center space-x-2">
-        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center">
-          <span class="text-white font-bold text-xl">aB</span>
+<!-- Top Civic & Ecosystem Bar -->
+<div class="bg-lab-obsidian text-slate-300 text-xs font-mono border-b border-slate-800">
+  <div class="container-lab py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+      <span>Visalia, CA • A <a href="https://stateless.id" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 underline underline-offset-2 font-semibold">Stateless.id</a> Community Initiative</span>
+    </div>
+    <div class="flex items-center gap-4 text-[11px] text-slate-400">
+      <span>501(c)(3) Public Charity</span>
+      <span class="text-slate-600" aria-hidden="true">|</span>
+      <span class="text-slate-200 font-semibold">EIN: 47-1701809</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Sticky Navigation Header -->
+<header class="bg-white/95 backdrop-blur-md border-b border-paper-border sticky top-0 z-40">
+  <div class="container-lab">
+    <div class="flex items-center justify-between h-18 py-3.5 gap-4">
+      <!-- Wordmark & Hardware Monogram -->
+      <a href="/" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-lg bg-lab-obsidian border border-slate-800 flex flex-col items-center justify-center relative shadow-sm group-hover:bg-slate-800 transition-colors" aria-hidden="true">
+          <span class="text-white font-mono font-bold text-sm tracking-tight leading-none">aB</span>
+          <span class="w-4 h-0.5 bg-amber-500 rounded-full mt-1"></span>
         </div>
-        <span class="font-bold text-xl text-slate-900">aBotSpot</span>
+        <div class="flex flex-col">
+          <span class="font-bold text-xl text-lab-obsidian tracking-tight leading-none">aBotSpot</span>
+          <span class="text-[11px] font-mono text-lab-muted mt-1 hidden sm:block">Central Valley Sovereign AI Lab</span>
+        </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center space-x-8">
-        <a
-          href="/about"
-          class="text-gray-600 hover:text-blue-500 transition-colors"
-          class:list={["font-medium", { "text-blue-500": currentPage.startsWith('/about') }]}
-        >
-          About
-        </a>
-        <a
-          href="/programs"
-          class="text-gray-600 hover:text-blue-500 transition-colors"
-          class:list={["font-medium", { "text-blue-500": currentPage.startsWith('/programs') }]}
-        >
-          Programs
-        </a>
-        <a
-          href="/committee"
-          class="text-gray-600 hover:text-blue-500 transition-colors"
-          class:list={["font-medium", { "text-blue-500": currentPage.startsWith('/committee') }]}
-        >
-          AI Committee
-        </a>
-        <a
-          href="/contact"
-          class="text-gray-600 hover:text-blue-500 transition-colors"
-          class:list={["font-medium", { "text-blue-500": currentPage === '/contact' }]}
-        >
-          Contact
-        </a>
-        <a
-          href="/donate"
-          class="btn-primary"
-        >
-          Donate
-        </a>
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 lg:gap-7 text-sm">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'font-medium transition-colors py-1',
+              isActive(link.href)
+                ? 'text-lab-obsidian font-bold border-b-2 border-amber-600'
+                : 'text-lab-muted hover:text-lab-obsidian',
+            ]}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
       </nav>
 
-      <!-- Mobile Menu Button -->
-      <button
-        id="mobile-menu-btn"
-        class="md:hidden p-3 rounded-xl hover:bg-gray-100 transition-colors shadow-sm"
-        aria-label="Toggle menu"
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="/donate" class="btn-lab-accent py-2.5 px-4 text-xs sm:text-sm">
+          <span>Donate Compute</span>
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-paper-border text-lab-obsidian hover:bg-paper-subtle focus:outline-none focus:ring-2 focus:ring-amber-600"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
+
+    <!-- Mobile Navigation Panel -->
+    <nav
+      id="mobile-nav"
+      aria-label="Mobile Navigation"
+      class="hidden md:hidden pb-4 pt-2 border-t border-paper-border space-y-1"
+    >
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+            isActive(link.href)
+              ? 'bg-amber-50 text-lab-obsidian font-bold border-l-4 border-amber-600'
+              : 'text-lab-muted hover:bg-paper-subtle hover:text-lab-obsidian',
+          ]}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
   </div>
-
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white shadow-lg">
-    <div class="container py-6 space-y-4">
-      <a href="/about" class="block py-3 px-4 text-gray-700 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all">About</a>
-      <a href="/programs" class="block py-3 px-4 text-gray-700 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all">Programs</a>
-      <a href="/committee" class="block py-3 px-4 text-gray-700 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all">AI Committee</a>
-      <a href="/contact" class="block py-3 px-4 text-gray-700 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-all">Contact</a>
-      <a href="/donate" class="block py-3 px-4 btn-primary text-center rounded-lg">Donate</a>
-    </div>
-  </div>
-
-  <script>
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    mobileMenuBtn?.addEventListener('click', () => {
-      mobileMenu?.classList.toggle('hidden');
-    });
-  </script>
 </header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !mobileNav || !openIcon || !closeIcon) return;
+    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileNav.classList.toggle('hidden', !open);
+    openIcon.classList.toggle('hidden', open);
+    closeIcon.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!currentlyOpen);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggleBtn.focus();
+    }
+  });
+
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

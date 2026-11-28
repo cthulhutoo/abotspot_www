@@ -3,29 +3,53 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-gray-50 text-slate-900 antialiased;
+    @apply bg-paper text-lab-obsidian font-sans antialiased selection:bg-amber-200 selection:text-slate-900;
   }
 }
 
 @layer components {
-  .container {
+  .container-lab {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  .section {
+  .section-lab {
     @apply py-16 md:py-24;
   }
 
-  .btn-primary {
-    @apply px-6 py-3 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 transition-colors duration-200;
+  .card-lab {
+    @apply bg-white border border-paper-border rounded-xl shadow-sm transition-all duration-200;
   }
 
-  .btn-secondary {
-    @apply px-6 py-3 bg-white text-slate-900 font-semibold rounded-lg border border-slate-200 hover:bg-gray-50 transition-colors duration-200;
+  .card-lab:hover {
+    @apply border-paper-strong shadow-md;
   }
 
-  .btn-outline {
-    @apply px-6 py-3 border-2 border-blue-500 text-blue-500 font-semibold rounded-lg hover:bg-blue-50 transition-colors duration-200;
+  .btn-lab-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-lab-obsidian text-white font-semibold text-sm hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2;
+  }
+
+  .btn-lab-accent {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-600 text-white font-semibold text-sm hover:bg-amber-700 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-600 focus:ring-offset-2;
+  }
+
+  .btn-lab-outline {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white text-lab-obsidian border border-paper-strong font-semibold text-sm hover:bg-paper-subtle transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2;
+  }
+
+  .hardware-grid-bg {
+    background-color: #FAF9F6;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .eyebrow-tag {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[11px] font-semibold uppercase tracking-wider;
   }
 }

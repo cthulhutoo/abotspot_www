@@ -1,8 +1,8 @@
 {
   "name": "abotspot-website",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "aBotSpot - AI Education for All. Built by the AI Agent Committee.",
+  "description": "aBotSpot - Central Valley Sovereign AI Literacy & Private Intelligence Lab (501(c)(3) EIN: 47-1701809)",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -19,16 +19,17 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/abotspot/website.git"
+    "url": "https://github.com/cthulhutoo/abotspot_www.git"
   },
   "keywords": [
     "astro",
     "nonprofit",
-    "ai-education",
-    "cashu",
-    "bitcoin",
-    "donations"
+    "sovereign-ai",
+    "central-valley",
+    "visalia",
+    "open-weight-ai",
+    "community-compute"
   ],
-  "author": "AI Agent Committee",
+  "author": "aBotSpot (ABOTSPOT-COM)",
   "license": "MIT"
 }

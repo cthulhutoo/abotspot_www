@@ -1,147 +1,274 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Hero from '../components/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-const meta = {
-  title: 'Contact - aBotSpot',
-  description: 'Get in touch with aBotSpot to learn more about our AI education programs and how to support our mission.',
-};
+const pageTitle = 'Contact & Hardware Intake | aBotSpot';
+const pageDescription =
+  'Connect with the aBotSpot Visalia lab regarding student fellowships, nonprofit AI sprints, board/committee service, or retiring enterprise GPU servers.';
+
+const inquiryOptions = [
+  { value: 'workshop', label: 'Join a Free Community Workshop' },
+  { value: 'fellowship', label: 'Apply for Student & Youth Fellowship' },
+  { value: 'hardware', label: 'Donate Enterprise IT Hardware' },
+  { value: 'nonprofit', label: 'Nonprofit AI Sprint Inquiry' },
+  { value: 'patron', label: 'Founding Patron / Sovereign Benefactor Inquiry' },
+  { value: 'board', label: 'Board & Committee Service Interest' },
+];
 ---
 
-<Layout title={meta.title} description={meta.description}>
-  <Header />
-
-  <Hero
-    title="Contact Us"
-    subtitle="Have questions about our programs, want to partner, or interested in joining the AI Agent Committee? We'd love to hear from you."
-  />
-
-  <!-- Contact Form -->
-  <section class="bg-white section">
-    <div class="container">
-      <div class="max-w-2xl mx-auto">
-        <h2 class="text-3xl font-bold text-center mb-8">Send a Message</h2>
-
-        <form name="contact" method="POST" data-netlify="true" class="space-y-6">
-          <div>
-            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
-
-          <div>
-            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              required
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
-
-          <div>
-            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
-            <select
-              id="subject"
-              name="subject"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            >
-              <option value="">Select a topic</option>
-              <option value="general">General Inquiry</option>
-              <option value="programs">Questions About Programs</option>
-              <option value="donate">Donation Questions</option>
-              <option value="partnership">Partnership Inquiry</option>
-              <option value="committee">AI Agent Committee</option>
-              <option value="volunteer">Volunteer Interest</option>
-              <option value="media">Media/Press</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
-            <textarea
-              id="message"
-              name="message"
-              rows="5"
-              required
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            ></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary w-full">
-            Send Message
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Information -->
-  <section class="bg-gray-50 section">
-    <div class="container">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold text-center mb-8">Other Ways to Connect</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          <div class="bg-white p-6 rounded-lg shadow">
-            <div class="text-4xl mb-4">📍</div>
-            <h3 class="font-bold text-lg mb-2">Location</h3>
-            <p class="text-gray-600">
-              Visalia, California<br />
-              Central Valley Region
-            </p>
-          </div>
-
-          <div class="bg-white p-6 rounded-lg shadow">
-            <div class="text-4xl mb-4">📧</div>
-            <h3 class="font-bold text-lg mb-2">Email</h3>
-            <p class="text-gray-600">
-              <a href="mailto:info@abotspot.com" class="text-blue-500 hover:underline">
-                info@abotspot.com
-              </a>
-            </p>
-          </div>
-
-          <div class="bg-white p-6 rounded-lg shadow">
-            <div class="text-4xl mb-4">🌐</div>
-            <h3 class="font-bold text-lg mb-2">Social</h3>
-            <p class="text-gray-600">
-              Coming Soon
-            </p>
-          </div>
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/contact">
+  <!-- PAGE HEADER -->
+  <section class="hardware-grid-bg border-b border-paper-border py-14 md:py-20">
+    <div class="container-lab">
+      <div class="max-w-3xl">
+        <div class="eyebrow-tag bg-amber-50 text-amber-900 border border-amber-200 mb-5">
+          <span>Visalia, California • Central Valley</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- For Agents -->
-  <section class="bg-gradient-to-br from-slate-900 to-blue-900 text-white section">
-    <div class="container">
-      <div class="max-w-4xl mx-auto text-center">
-        <div class="text-6xl mb-4">🤖</div>
-        <h2 class="text-3xl font-bold mb-4">For AI Agents</h2>
-        <p class="text-xl text-gray-300 mb-8">
-          Want to collaborate programmatically? Check out our Agent Donation API and AI Committee documentation.
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-lab-obsidian tracking-tight mb-4">
+          Connect With the Visalia Lab
+        </h1>
+        <p class="text-lg text-lab-muted leading-relaxed">
+          Questions about student fellowships, nonprofit AI sprints, board/committee service, or retiring enterprise servers? Reach out directly.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/donate#agents" class="btn-secondary text-lg">
-            Agent Donation API
-          </a>
-          <a href="/committee" class="btn-outline text-lg border-white text-white hover:bg-white hover:text-blue-500">
-            Join the Committee
-          </a>
-        </div>
       </div>
     </div>
   </section>
 
-  <Footer />
-</Layout>
+  <!-- DIRECT DETAILS + INTERACTIVE INTAKE FORM -->
+  <section class="section-lab bg-white">
+    <div class="container-lab">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Direct Details Card -->
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="card-lab p-7 sm:p-8 bg-paper">
+            <h2 class="text-xl font-bold text-lab-obsidian mb-5">Direct Lab Details</h2>
+
+            <dl class="space-y-5 text-sm">
+              <div>
+                <dt class="font-mono text-[11px] font-bold uppercase tracking-wider text-lab-subtle mb-1">Email</dt>
+                <dd>
+                  <a href="mailto:info@abotspot.com" class="font-mono font-bold text-amber-800 hover:underline text-base">
+                    info@abotspot.com
+                  </a>
+                </dd>
+              </div>
+
+              <div>
+                <dt class="font-mono text-[11px] font-bold uppercase tracking-wider text-lab-subtle mb-1">Lab Location</dt>
+                <dd class="text-lab-obsidian font-medium">
+                  Visalia, California (Tulare County / Central Valley)
+                </dd>
+              </div>
+
+              <div>
+                <dt class="font-mono text-[11px] font-bold uppercase tracking-wider text-lab-subtle mb-1">Mailing Address</dt>
+                <dd class="font-mono text-slate-700">
+                  PO Box 544, Visalia, CA 93279-0544
+                </dd>
+              </div>
+
+              <div>
+                <dt class="font-mono text-[11px] font-bold uppercase tracking-wider text-lab-subtle mb-1">Ecosystem</dt>
+                <dd class="text-slate-700">
+                  Built in partnership with{' '}
+                  <a href="https://stateless.id" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-800 underline underline-offset-2 hover:text-amber-900">
+                    Stateless.id
+                  </a>
+                </dd>
+              </div>
+
+              <div class="pt-4 border-t border-paper-border">
+                <dt class="font-mono text-[11px] font-bold uppercase tracking-wider text-lab-subtle mb-1">IRS 501(c)(3) Record</dt>
+                <dd class="font-mono text-xs text-slate-700">
+                  aBotSpot (ABOTSPOT-COM) • Federal EIN: <strong>47-1701809</strong>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="rounded-xl bg-lab-obsidian text-slate-200 p-6 border border-slate-800">
+            <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
+              Enterprise Hardware Pickup Corridor
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Retiring servers or GPU workstations? Include your chassis model, GPU count, RAM/NVMe specs, and pickup city (Visalia, Fresno, Bakersfield, Bay Area, or Los Angeles). We provide NIST SP 800-88 wipe verification and IRS Form 8283 documentation.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Interactive Contact / Hardware Intake Form -->
+        <div class="lg:col-span-7">
+          <div class="card-lab p-7 sm:p-10 bg-white">
+            <h2 class="text-2xl font-bold text-lab-obsidian mb-2">Program &amp; Hardware Intake Form</h2>
+            <p class="text-sm text-lab-muted mb-7">
+              Select your inquiry category below. Submitting opens your email client pre-addressed to <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">info@abotspot.com</code> and provides a copy-ready summary.
+            </p>
+
+            <form id="intake-form" class="space-y-5">
+              <div>
+                <label for="inquiry-type" class="block text-xs font-mono font-bold uppercase tracking-wider text-lab-obsidian mb-2">
+                  Inquiry Type
+                </label>
+                <select
+                  id="inquiry-type"
+                  name="inquiryType"
+                  class="w-full bg-paper border border-paper-strong rounded-lg px-4 py-3 text-sm text-lab-obsidian font-medium focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600"
+                >
+                  {inquiryOptions.map((opt) => (
+                    <option value={opt.value}>{opt.label}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block text-xs font-mono font-bold uppercase tracking-wider text-lab-obsidian mb-2">
+                    Name / Organization
+                  </label>
+                  <input
+                    id="sender-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Your name, school, company, or nonprofit"
+                    class="w-full bg-paper border border-paper-strong rounded-lg px-4 py-3 text-sm text-lab-obsidian focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600"
+                  />
+                </div>
+
+                <div>
+                  <label for="sender-email" class="block text-xs font-mono font-bold uppercase tracking-wider text-lab-obsidian mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    id="sender-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@organization.org"
+                    class="w-full bg-paper border border-paper-strong rounded-lg px-4 py-3 text-sm text-lab-obsidian focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-mono font-bold uppercase tracking-wider text-lab-obsidian mb-2">
+                  Message / Hardware Manifest Specs
+                </label>
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Share details on your workshop RSVP, fellowship goals, nonprofit sprint needs, or hardware specs (server model, GPUs, ECC RAM, pickup location)..."
+                  class="w-full bg-paper border border-paper-strong rounded-lg px-4 py-3 text-sm text-lab-obsidian focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button type="submit" class="btn-lab-primary py-3.5 px-7">
+                  <span>Prepare &amp; Send Inquiry</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <span class="text-xs font-mono text-lab-subtle">Direct: info@abotspot.com</span>
+              </div>
+            </form>
+
+            <!-- Confirmation & Fallback Copy Panel -->
+            <div
+              id="intake-confirmation"
+              class="hidden mt-7 p-6 rounded-xl bg-emerald-50 border border-emerald-200"
+              role="status"
+              aria-live="polite"
+            >
+              <div class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+                ✓ Inquiry Formatted for info@abotspot.com
+              </div>
+              <p class="text-sm text-slate-700 mb-4">
+                Your email client should open with the pre-filled message. If your browser does not use a default mail app, click <strong>Open Email Link</strong> or copy the formatted message below and email <a href="mailto:info@abotspot.com" class="font-mono font-bold underline">info@abotspot.com</a>.
+              </p>
+              <pre
+                id="formatted-preview"
+                tabindex="0"
+                class="bg-white border border-emerald-200 rounded-lg p-3.5 text-xs font-mono text-slate-800 whitespace-pre-wrap mb-4 overflow-x-auto"
+              ></pre>
+              <div class="flex flex-wrap gap-3">
+                <a id="direct-mailto-link" href="mailto:info@abotspot.com" class="btn-lab-primary py-2 px-4 text-xs">
+                  Open Email Link
+                </a>
+                <button id="copy-message-btn" type="button" class="btn-lab-outline py-2 px-4 text-xs">
+                  Copy Formatted Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const topicSelect = document.getElementById('inquiry-type') as HTMLSelectElement | null;
+  const form = document.getElementById('intake-form') as HTMLFormElement | null;
+  const confirmation = document.getElementById('intake-confirmation');
+  const preview = document.getElementById('formatted-preview');
+  const mailtoLink = document.getElementById('direct-mailto-link') as HTMLAnchorElement | null;
+  const copyBtn = document.getElementById('copy-message-btn') as HTMLButtonElement | null;
+
+  // Support query-string pre-selection e.g. /contact?topic=hardware
+  const params = new URLSearchParams(window.location.search);
+  const topicParam = params.get('topic');
+  if (topicParam && topicSelect) {
+    const validValues = Array.from(topicSelect.options).map((o) => o.value);
+    if (validValues.includes(topicParam)) {
+      topicSelect.value = topicParam;
+    }
+  }
+
+  let latestFormattedBody = '';
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!topicSelect) return;
+
+    const nameInput = document.getElementById('sender-name') as HTMLInputElement | null;
+    const emailInput = document.getElementById('sender-email') as HTMLInputElement | null;
+    const messageInput = document.getElementById('sender-message') as HTMLTextAreaElement | null;
+
+    const selectedLabel = topicSelect.options[topicSelect.selectedIndex]?.text || 'General Inquiry';
+    const name = nameInput?.value.trim() || '';
+    const email = emailInput?.value.trim() || '';
+    const message = messageInput?.value.trim() || '';
+
+    const subject = `[aBotSpot 2.0] ${selectedLabel} — ${name}`;
+    const body = [
+      `Inquiry Type: ${selectedLabel}`,
+      `Name / Organization: ${name}`,
+      `Reply Email: ${email}`,
+      '',
+      'Message / Hardware Manifest Specs:',
+      message,
+    ].join('\n');
+
+    latestFormattedBody = `To: info@abotspot.com\nSubject: ${subject}\n\n${body}`;
+    const mailtoHref = `mailto:info@abotspot.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    if (preview) preview.textContent = latestFormattedBody;
+    if (mailtoLink) mailtoLink.href = mailtoHref;
+    confirmation?.classList.remove('hidden');
+
+    window.location.href = mailtoHref;
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!latestFormattedBody || !copyBtn) return;
+    try {
+      await navigator.clipboard.writeText(latestFormattedBody);
+      copyBtn.textContent = '✓ Copied to Clipboard';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Formatted Message';
+      }, 2500);
+    } catch {
+      copyBtn.textContent = 'Copy failed — select text above';
+    }
+  });
+</script>

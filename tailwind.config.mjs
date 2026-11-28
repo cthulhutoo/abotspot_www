@@ -4,24 +4,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: '#0F172A',      // Slate 900
-          light: '#3B82F6',        // Blue 500
-          accent: '#06B6D4',       // Cyan 500
+        paper: {
+          DEFAULT: '#FAF9F6',
+          subtle: '#F4F3EE',
+          border: '#E2E0D8',
+          strong: '#CBC8BF',
         },
-        secondary: {
-          success: '#10B981',       // Emerald 500
-          creative: '#8B5CF6',      // Violet 500
+        lab: {
+          obsidian: '#0F172A',
+          slate: '#161B22',
+          muted: '#475569',
+          subtle: '#64748B',
+        },
+        signal: {
+          amber: '#D97706',
+          amberBright: '#F59E0B',
+          emerald: '#059669',
+          emeraldBright: '#10B981',
+          crimson: '#B91C1C',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
-      },
-      spacing: {
-        '128': '32rem',
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },
   plugins: [],
-}
+};

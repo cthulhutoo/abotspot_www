@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pageTitle = 'Governance & Transparency | aBotSpot';
+const pageDescription =
+  'Open governance, streamlined three-committee working board, ≥85% public mission compute guarantee, zero-knowledge privacy standards, and Stateless.id ecosystem disclosure.';
+
+const committees = [
+  {
+    number: '01',
+    title: 'Education & Community Programs',
+    borderClass: 'border-t-emerald-600',
+    description:
+      'Delivers free "AI Without the Cloud" clinics, builds partnerships with local high schools, COS, Fresno State, and regional nonprofits, and manages student scholarships and open-source curriculum.',
+    tags: ['Public Clinics', 'COS / Fresno State / UC Merced', 'Scholarships'],
+  },
+  {
+    number: '02',
+    title: 'Hardware & Institutional Funding',
+    borderClass: 'border-t-amber-600',
+    description:
+      'Runs the corporate IT hardware donation pipeline (NIST 800-88 wipe & Form 8283 intake), secures Visalia lab space and power infrastructure, and pursues regional grants and Qualified Corporate Sponsorships.',
+    tags: ['NIST 800-88', 'Form 8283', 'IRC § 513(i) Sponsorships'],
+  },
+  {
+    number: '03',
+    title: 'Major Donors & Benefactor Relations',
+    borderClass: 'border-t-lab-obsidian',
+    description:
+      'Cultivates civic patrons, family offices, and Circle of Founders supporters while coordinating IRC § 6115 split-receipting and dual-track separation alongside our Treasurer.',
+    tags: ['IRC § 6115', 'Dual-Track Firewall', 'Circle of Founders'],
+  },
+];
+
+const guardrails = [
+  {
+    code: 'GUARDRAIL 01',
+    title: '≥85% Public Mission Guarantee',
+    badge: 'PERMANENT CAPACITY FLOOR',
+    body: 'At least 85% of cluster compute hours and physical lab capacity are permanently dedicated to free community workshops, student fellows, open-weight research, and local nonprofit cohorts.',
+  },
+  {
+    code: 'GUARDRAIL 02',
+    title: 'Zero-Knowledge Privacy Shield',
+    badge: 'USER-HELD KEYS & RAM-ONLY',
+    body: 'Experimental donor and student vaults use user-held LUKS/ZFS encryption keys and volatile-RAM inference with zero disk prompt logging and full offline GGUF portability.',
+  },
+  {
+    code: 'GUARDRAIL 03',
+    title: 'Ecosystem Relationship Disclosure',
+    badge: 'ARM’S-LENGTH SEPARATION',
+    body: "Commercial custom distillation and dedicated private-cloud hosting services are contracted separately through taxable affiliate Stateless.id / Lantrn.ai at arm's-length fair market value—ensuring aBotSpot remains 100% focused on its charitable educational mission.",
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/governance">
+  <!-- PAGE HEADER -->
+  <section class="hardware-grid-bg border-b border-paper-border py-14 md:py-20">
+    <div class="container-lab">
+      <div class="max-w-3xl">
+        <div class="eyebrow-tag bg-emerald-50 text-emerald-800 border border-emerald-200 mb-5">
+          <span>501(c)(3) Accountability • EIN: 47-1701809</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-lab-obsidian tracking-tight mb-4">
+          Open Governance &amp; Radical Transparency
+        </h1>
+        <p class="text-lg text-lab-muted leading-relaxed">
+          Accountable to the Central Valley community we serve.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STREAMLINED THREE-COMMITTEE WORKING BOARD -->
+  <section class="section-lab bg-white border-b border-paper-border">
+    <div class="container-lab">
+      <div class="max-w-3xl mb-12">
+        <span class="eyebrow-tag bg-amber-50 text-amber-900 border border-amber-200 mb-4">
+          Governance Structure
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-lab-obsidian tracking-tight mb-4">
+          Streamlined Three-Committee Working Board
+        </h2>
+        <p class="text-base text-lab-muted leading-relaxed">
+          Every board committee directly drives either community AI education, hardware stewardship, or compliant donor support—keeping governance lean, transparent, and mission-bound.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 mb-8">
+        {committees.map((c) => (
+          <article class={`card-lab p-7 border-t-4 ${c.borderClass} flex flex-col justify-between`}>
+            <div>
+              <div class="font-mono text-xs font-bold text-lab-subtle mb-2">COMMITTEE {c.number}</div>
+              <h3 class="text-xl font-bold text-lab-obsidian mb-3">{c.number === '01' ? '1. ' : c.number === '02' ? '2. ' : '3. '}{c.title}</h3>
+              <p class="text-sm text-lab-muted leading-relaxed mb-6">{c.description}</p>
+            </div>
+            <div class="pt-4 border-t border-paper-border flex flex-wrap gap-2">
+              {c.tags.map((tag) => (
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-paper border border-paper-border text-slate-700">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Officer Duties Note -->
+      <div class="rounded-xl bg-paper border border-paper-strong p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-lab-obsidian mb-1">
+            Officer Compliance &amp; Security Integration
+          </div>
+          <p class="text-sm text-lab-muted leading-relaxed">
+            Tax compliance (Form 8283/8282, DAF firewall, ≥85% capacity rule) and technical security architecture are integrated directly into our Treasurer and Technical Lead officer duties.
+          </p>
+        </div>
+        <a href="/contact?topic=board" class="btn-lab-outline shrink-0">
+          <span>Board Service Inquiry</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLIC LAB GUARDRAILS & COMMITMENTS -->
+  <section class="section-lab bg-paper">
+    <div class="container-lab">
+      <div class="max-w-3xl mb-12">
+        <span class="eyebrow-tag bg-slate-200/80 text-lab-obsidian border border-paper-strong mb-4">
+          Institutional Commitments
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-lab-obsidian tracking-tight mb-4">
+          Public Lab Guardrails &amp; Commitments
+        </h2>
+        <p class="text-base text-lab-muted leading-relaxed">
+          Clear operational boundaries ensure aBotSpot remains a genuine community educational charity while maintaining cryptographic privacy and clear separation from commercial affiliates.
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        {guardrails.map((item) => (
+          <article class="card-lab p-7 sm:p-8 bg-white">
+            <div class="flex flex-col md:flex-row md:items-start gap-6">
+              <div class="md:w-64 shrink-0">
+                <div class="font-mono text-xs font-bold text-amber-800 uppercase tracking-wider mb-1">{item.code}</div>
+                <span class="inline-block font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-slate-100 text-lab-obsidian border border-paper-border">
+                  {item.badge}
+                </span>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-xl font-bold text-lab-obsidian mb-2">{item.title}</h3>
+                <p class="text-sm sm:text-base text-lab-muted leading-relaxed">{item.body}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pageTitle = 'Programs & Lab Access | aBotSpot Sovereign AI Lab';
+const pageDescription =
+  'Hands-on AI engineering, digital privacy clinics, and open-weight compute built for Central Valley residents, students, builders, and 501(c)(3) nonprofits.';
+
+const programs = [
+  {
+    tier: '01 / PUBLIC LITERACY',
+    name: 'Community Open Lab',
+    price: 'Free',
+    priceNote: 'RSVP / Open Hours',
+    accentBorder: 'border-t-emerald-600',
+    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    serves: 'Everyday residents, parents, educators & curious neighbors.',
+    summary:
+      'Monthly "AI Without the Cloud" clinics; hands-on demos of local open-weight models; practical privacy & data sovereignty workshops.',
+    highlights: [
+      'Monthly "AI Without the Cloud" hands-on clinics in Visalia',
+      'Live demos of open-weight models running completely offline',
+      'Practical privacy & family data sovereignty workshops',
+    ],
+    ctaLabel: 'RSVP for Next Workshop',
+    ctaHref: '/contact?topic=workshop',
+  },
+  {
+    tier: '02 / YOUTH & COLLEGIATE COHORT',
+    name: 'Student & Youth Fellow',
+    price: '$0 – $15 / month',
+    priceNote: '100% scholarship-waivable',
+    accentBorder: 'border-t-amber-600',
+    badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+    serves: 'High school students & College of the Sequoias, Fresno State, and UC Merced students.',
+    summary:
+      'Weekly engineering cohorts in Python, llama.cpp, RAG pipelines, LoRA fine-tuning, and edge robotics (Jetson Orin Nano / Raspberry Pi 5); scheduled GPU lab hours; capstone portfolio project.',
+    highlights: [
+      'Weekly engineering cohorts: Python, llama.cpp, RAG pipelines & LoRA fine-tuning',
+      'Edge robotics labs on NVIDIA Jetson Orin Nano & Raspberry Pi 5',
+      'Scheduled multi-GPU lab hours & portfolio-ready capstone project',
+    ],
+    ctaLabel: 'Apply for Student Fellowship',
+    ctaHref: '/contact?topic=fellowship',
+  },
+  {
+    tier: '03 / INDEPENDENT TECHNOLOGISTS',
+    name: 'Builder / Maker Member',
+    price: '$50 – $75 / month',
+    priceNote: 'Monthly lab membership',
+    accentBorder: 'border-t-lab-obsidian',
+    badgeClass: 'bg-slate-100 text-lab-obsidian border-slate-300',
+    serves: 'Local developers, engineers, tinkerers & independent creators.',
+    summary:
+      '24/7 lab & encrypted Tailscale cluster access; scheduled batch compute slots on our multi-GPU nodes; full makerspace bench access.',
+    highlights: [
+      '24/7 Visalia lab & encrypted Tailscale cluster access',
+      'Scheduled batch compute slots on multi-GPU local nodes',
+      'Full makerspace electronics & hardware bench access',
+    ],
+    ctaLabel: 'Request Maker Membership',
+    ctaHref: '/contact?topic=workshop',
+  },
+  {
+    tier: '04 / REGIONAL NONPROFIT SUPPORT',
+    name: 'Local Nonprofit Cohort',
+    price: '$250 – $500 / seat',
+    priceNote: 'Grant-subsidized',
+    accentBorder: 'border-t-amber-700',
+    badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+    serves: 'Central Valley 501(c)(3)s, clinics & community-based organizations.',
+    summary:
+      '4-week guided sprint helping staff deploy a private, zero-hallucination grant-writing and policy assistant on local hardware—keeping donor and client records completely off external clouds.',
+    highlights: [
+      '4-week guided implementation sprint tailored to your organization',
+      'Private, zero-hallucination grant-writing & policy assistant on local hardware',
+      'Donor, patient, and client records stay 100% off external clouds',
+    ],
+    ctaLabel: 'Inquire About Nonprofit Sprint',
+    ctaHref: '/contact?topic=nonprofit',
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/programs">
+  <!-- PAGE HEADER -->
+  <section class="hardware-grid-bg border-b border-paper-border py-14 md:py-20">
+    <div class="container-lab">
+      <div class="max-w-3xl">
+        <div class="eyebrow-tag bg-amber-50 text-amber-900 border border-amber-200 mb-5">
+          <span>≥85% Lab Capacity Dedicated to Public Programs</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-lab-obsidian tracking-tight mb-5">
+          Community Programs &amp; Lab Access
+        </h1>
+        <p class="text-lg text-lab-muted leading-relaxed">
+          Hands-on AI engineering, digital privacy clinics, and open-weight compute built for Central Valley residents, students, and local organizations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-TIER PROGRAM CARDS -->
+  <section class="section-lab bg-white border-b border-paper-border">
+    <div class="container-lab">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        {programs.map((program) => (
+          <article class={`card-lab p-8 border-t-4 ${program.accentBorder} flex flex-col justify-between`}>
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <span class={`eyebrow-tag border ${program.badgeClass}`}>{program.tier}</span>
+                <div class="text-right">
+                  <div class="font-mono text-lg font-bold text-lab-obsidian">{program.price}</div>
+                  <div class="font-mono text-[11px] text-lab-subtle">{program.priceNote}</div>
+                </div>
+              </div>
+
+              <h2 class="text-2xl font-bold text-lab-obsidian mb-3">{program.name}</h2>
+
+              <div class="mb-4 p-3.5 rounded-lg bg-paper border border-paper-border">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-lab-subtle block mb-1">
+                  Who It Serves
+                </span>
+                <p class="text-sm font-medium text-lab-obsidian">{program.serves}</p>
+              </div>
+
+              <p class="text-sm text-lab-muted leading-relaxed mb-5">{program.summary}</p>
+
+              <ul class="space-y-2 text-sm text-slate-700 mb-6">
+                {program.highlights.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-mono text-amber-700 font-bold mt-0.5" aria-hidden="true">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="pt-5 border-t border-paper-border">
+              <a href={program.ctaHref} class="btn-lab-outline w-full justify-between">
+                <span>{program.ctaLabel}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- RESPONSIVE COMPARISON MATRIX -->
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-lab-obsidian mb-2">Program Comparison Matrix</h2>
+        <p class="text-sm text-lab-muted">Side-by-side overview of access, pricing, and lab resources.</p>
+      </div>
+
+      <div class="card-lab overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead class="bg-lab-obsidian text-white font-mono text-xs uppercase tracking-wider">
+              <tr>
+                <th scope="col" class="py-4 px-5">Program</th>
+                <th scope="col" class="py-4 px-5">Cost</th>
+                <th scope="col" class="py-4 px-5">Who It Serves</th>
+                <th scope="col" class="py-4 px-5">Core Compute &amp; Curriculum</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-paper-border text-slate-700">
+              <tr class="hover:bg-paper transition-colors">
+                <th scope="row" class="py-4 px-5 font-bold text-lab-obsidian">Community Open Lab</th>
+                <td class="py-4 px-5 font-mono font-bold text-emerald-700">Free<span class="block text-[11px] font-normal text-lab-subtle">RSVP / Open Hours</span></td>
+                <td class="py-4 px-5">Everyday residents, parents, educators &amp; neighbors</td>
+                <td class="py-4 px-5">Monthly <em>"AI Without the Cloud"</em> clinics &amp; privacy demos</td>
+              </tr>
+              <tr class="hover:bg-paper transition-colors">
+                <th scope="row" class="py-4 px-5 font-bold text-lab-obsidian">Student &amp; Youth Fellow</th>
+                <td class="py-4 px-5 font-mono font-bold text-amber-800">$0 – $15 / mo<span class="block text-[11px] font-normal text-lab-subtle">100% scholarship-waivable</span></td>
+                <td class="py-4 px-5">High school, COS, Fresno State &amp; UC Merced students</td>
+                <td class="py-4 px-5">Python, <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">llama.cpp</code>, RAG, LoRA, Jetson Orin Nano / Pi 5, GPU hours</td>
+              </tr>
+              <tr class="hover:bg-paper transition-colors">
+                <th scope="row" class="py-4 px-5 font-bold text-lab-obsidian">Builder / Maker Member</th>
+                <td class="py-4 px-5 font-mono font-bold text-lab-obsidian">$50 – $75 / mo<span class="block text-[11px] font-normal text-lab-subtle">Lab membership</span></td>
+                <td class="py-4 px-5">Local developers, engineers, tinkerers &amp; creators</td>
+                <td class="py-4 px-5">24/7 lab &amp; Tailscale cluster access, batch GPU slots, makerspace bench</td>
+              </tr>
+              <tr class="hover:bg-paper transition-colors">
+                <th scope="row" class="py-4 px-5 font-bold text-lab-obsidian">Local Nonprofit Cohort</th>
+                <td class="py-4 px-5 font-mono font-bold text-amber-800">$250 – $500 / seat<span class="block text-[11px] font-normal text-lab-subtle">Grant-subsidized</span></td>
+                <td class="py-4 px-5">Central Valley 501(c)(3)s, clinics &amp; CBOs</td>
+                <td class="py-4 px-5">4-week sprint deploying private local grant &amp; policy assistant</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="py-16 bg-paper">
+    <div class="container-lab">
+      <div class="card-lab p-8 sm:p-10 bg-lab-obsidian text-white border-slate-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400 block mb-2">
+            READY TO BUILD LOCALLY?
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+            RSVP for Our Next Workshop or Apply for a Student Fellowship
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Whether you want to attend a free <em>"AI Without the Cloud"</em> clinic, apply for a 100% scholarship-waivable student seat, or bring a nonprofit team into our next cohort, reach out to our Visalia team.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="/contact?topic=workshop" class="btn-lab-accent py-3.5 px-6">
+            <span>RSVP / Apply via Contact</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

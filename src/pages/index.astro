@@ -1,196 +1,252 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Hero from '../components/Hero.astro';
-import ImpactStats from '../components/ImpactStats.astro';
-import Card from '../components/Card.astro';
-import NetworkViz from '../components/NetworkViz.astro';
-// import AgentStatus from '../components/AgentStatus.astro';
-import RobotAvatar from '../components/RobotAvatar.astro';
-import LobsterMascot from '../components/LobsterMascot.astro';
-import AnimatedCounter from '../components/AnimatedCounter.astro';
-import ScrollReveal from '../components/ScrollReveal.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-const meta = {
-  title: 'aBotSpot - AI Education for All',
-  description: 'Democratizing AI education and access for underserved communities through AI literacy programs, workforce development, and agent-human collaboration. Features animated AI Committee status indicators and playful AI-themed characters.'
-};
+const pageTitle = 'aBotSpot | Visalia Sovereign AI Literacy & Private Intelligence Lab';
+const pageDescription =
+  'aBotSpot transforms retired enterprise GPU servers into a community-owned AI literacy and open-weight research lab in Visalia, California—keeping Central Valley talent, data, and technological future at home.';
 ---
 
-<Layout title={meta.title} description={meta.description}>
-  <Header />
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/">
+  <!-- HERO SECTION -->
+  <section class="hardware-grid-bg border-b border-paper-border">
+    <div class="container-lab py-16 md:py-24 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-8">
+          <div class="eyebrow-tag bg-emerald-50 text-emerald-800 border border-emerald-200 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+            <span>VISALIA, CALIFORNIA • CENTRAL VALLEY SOVEREIGN AI LAB</span>
+          </div>
 
-  <Hero
-    title="AI Education for Everyone"
-    subtitle="Empowering underserved communities—especially in rural California's Central Valley—to thrive in the AI-driven economy through equitable technology programs and economic mobility pathways."
-    cta={{ text: 'Donate Now', href: '/donate' }}
-    secondaryCta={{ text: 'Explore Programs', href: '/programs' }}
-  />
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-lab-obsidian tracking-tight leading-[1.08] mb-6">
+            Keep Our Talent, Our Data, and Our Future in the Central Valley.
+          </h1>
 
-  <!-- Network Visualization with Robot and Lobster mascots -->
-  <div class="relative -mt-24">
-    <NetworkViz />
-    <div class="absolute top-4 right-8">
-      <RobotAvatar size="medium" />
-    </div>
-    <!-- <div class="absolute top-4 left-8">
-      <LobsterMascot size="medium" />
-    </div> -->
-  </div>
-
-  <!-- Animated Impact Stats -->
-  <ImpactStats
-    stats={[
-      {
-        label: 'Active 501(c)(3)',
-        value: 12,
-        displayValue: 'Since 2014',
-        description: 'Serving California communities',
-      },
-      {
-        label: 'Funding Goal',
-        value: 225000,
-        displayValue: '$225K',
-        description: 'For 3 pilot programs in 2026',
-      },
-      {
-        label: 'Community Focus',
-        value: 300000,
-        displayValue: 'Central Valley',
-        description: 'Rural & underserved areas',
-      },
-    ]}
-  />
-
-  <!-- Mission Statement -->
-  <section class="bg-gray-50 section py-16">
-    <div class="container">
-      <ScrollReveal>
-        <div class="max-w-4xl mx-auto text-center">
-          <h2 class="text-3xl md:text-4xl font-bold mb-8">
-            Our Mission
-          </h2>
-          <p class="text-xl text-gray-700 leading-relaxed mb-4">
-            To democratize artificial intelligence education and access, empowering underserved communities—especially in rural California's Central Valley—to thrive in the AI-driven economy through equitable technology programs, digital literacy training, and economic mobility pathways.
+          <p class="text-lg sm:text-xl text-lab-muted leading-relaxed mb-8 max-w-3xl">
+            aBotSpot transforms retired enterprise GPU servers into a community-owned AI literacy and open-weight research lab—giving Central Valley students, families, and nonprofits frontier AI capability without surrendering private data to coastal clouds or sending our next generation of builders away to learn.
           </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+            <a href="/programs" class="btn-lab-primary py-3.5 px-6 text-base">
+              <span>Explore Community Programs</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/donate" class="btn-lab-outline py-3.5 px-6 text-base">
+              <span>Donate Hardware or Sponsor a Cohort</span>
+            </a>
+          </div>
         </div>
-      </ScrollReveal>
-    </div>
-  </section>
 
-  <!-- Pilot Programs -->
-  <section class="bg-white section py-20">
-    <div class="container">
-      <ScrollReveal>
-        <div class="text-center mb-12">
-          <h2 class="text-3xl font-bold mb-6">2026 Pilot Programs</h2>
-          <p class="text-xl text-gray-600">
-            Three innovative programs launching this year to bridge the AI divide
-          </p>
-        </div>
-      </ScrollReveal>
+        <!-- Hardware Spec / Civic Lab Status Panel -->
+        <aside class="lg:col-span-4" aria-label="Visalia Lab Architecture Summary">
+          <div class="bg-lab-obsidian text-slate-200 rounded-2xl border border-slate-800 p-6 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+              <div class="flex items-center gap-2 font-mono text-xs text-slate-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                <span class="font-bold tracking-wider uppercase">VISALIA LAB • STATUS</span>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-amber-400 border border-slate-700">
+                LOCAL IRON
+              </span>
+            </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <ScrollReveal>
-          <Card
-            title="AI Agent Internship Program"
-            description="Train humans to work WITH AI agents, not be replaced by them. A 12-week program for students and workers in Visalia and Central Valley."
-            href="/programs/internship"
-            icon="🎓"
-          />
-        </ScrollReveal>
-        <ScrollReveal>
-          <Card
-            title="Agent Services Research Collective"
-            description="Committee-led research into what services agents need. Building open-source tools and publishing research to benefit of broader agent community."
-            href="/programs/research"
-            icon="🔬"
-          />
-        </ScrollReveal>
-        <ScrollReveal>
-          <Card
-            title="Agent-Human Collaboration Hub"
-            description="Physical and virtual space where AI agents and humans collaborate. A living laboratory for demonstrations, workshops, and protocol development."
-            href="/programs/hub"
-            icon="🤝"
-          />
-        </ScrollReveal>
-      </div>
-
-      <div class="text-center mt-12">
-        <ScrollReveal>
-          <a href="/programs" class="btn-outline">
-            View All Programs
-          </a>
-        </ScrollReveal>
+            <dl class="space-y-4 text-xs font-mono">
+              <div class="flex items-start justify-between gap-4 border-b border-slate-800/80 pb-3">
+                <dt class="text-slate-400">Organization</dt>
+                <dd class="text-right text-white font-semibold">aBotSpot 501(c)(3)<br /><span class="text-amber-400">EIN: 47-1701809</span></dd>
+              </div>
+              <div class="flex items-start justify-between gap-4 border-b border-slate-800/80 pb-3">
+                <dt class="text-slate-400">Public Mission Cap</dt>
+                <dd class="text-right text-emerald-400 font-bold">≥85% Lab Capacity</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4 border-b border-slate-800/80 pb-3">
+                <dt class="text-slate-400">Compute Model</dt>
+                <dd class="text-right text-slate-100">Retired Multi-GPU Nodes<br /><span class="text-slate-400">$0 Cloud API Rent</span></dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-slate-400">Ecosystem</dt>
+                <dd class="text-right">
+                  <a href="https://stateless.id" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline font-semibold">
+                    Stateless.id Affiliated &nearr;
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- AI Committee -->
-  <section class="bg-gradient-to-br from-slate-900 to-blue-900 text-white section py-24">
-    <div class="container">
-      <div class="text-center mb-16">
-        <h2 class="text-4xl font-bold mb-6">Built by AI Agent Committee</h2>
-        <p class="text-xl text-gray-300 mb-12">
-          This website demonstrates how AI agents and humans can collaborate effectively. Organized into four wings—Research, Development, Education, and Governance—the committee designed, built, and documented this entire project as our inaugural effort.
+  <!-- SECTION 1: WHY LOCAL COMPUTE MATTERS HERE (3-COLUMN GRID) -->
+  <section class="section-lab bg-white border-b border-paper-border">
+    <div class="container-lab">
+      <div class="max-w-3xl mb-12">
+        <span class="eyebrow-tag bg-amber-50 text-amber-900 border border-amber-200 mb-4">
+          Why Local Compute Matters Here
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-lab-obsidian tracking-tight mb-4">
+          Building Technological Self-Reliance in California's Heartland
+        </h2>
+        <p class="text-lab-muted text-base sm:text-lg leading-relaxed">
+          Real AI capability shouldn't belong exclusively to coastal hyperscalers. By putting enterprise-grade open-weight compute directly in Central Valley hands, we strengthen local schools, nonprofits, and families.
         </p>
       </div>
 
-      <!-- AI Committee Status (Inline to bypass component compilation issue) -->
-      <div class="bg-white section py-20">
-        <section class="container">
-          <h3 class="text-3xl font-bold mb-4 text-center">AI Committee Status</h3>
-          <p class="text-gray-600 text-center mb-12">Real-time status of committee wings</p>
-
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            <div class="bg-white rounded-xl p-6 border-2 border-green-200 shadow-lg hover:shadow-xl transition-shadow">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-4 h-4 rounded-full bg-green-500 shadow-lg shadow-green-500/50 animate-pulse"></div>
-                <div class="font-semibold text-lg">Research Wing</div>
-              </div>
-              <div class="text-base text-gray-500 mb-3">Research</div>
-              <div class="text-sm font-medium text-green-600 bg-green-50 px-3 py-1.5 rounded-full inline-block">● Online</div>
-            </div>
-            <div class="bg-white rounded-xl p-6 border-2 border-yellow-200 shadow-lg hover:shadow-xl transition-shadow">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-4 h-4 rounded-full bg-yellow-500 shadow-lg shadow-yellow-500/50"></div>
-                <div class="font-semibold text-lg">Development Wing</div>
-              </div>
-              <div class="text-base text-gray-500 mb-3">Development</div>
-              <div class="text-sm font-medium text-yellow-600 bg-yellow-50 px-3 py-1.5 rounded-full inline-block">● Working</div>
-            </div>
-            <div class="bg-white rounded-xl p-6 border-2 border-green-200 shadow-lg hover:shadow-xl transition-shadow">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-4 h-4 rounded-full bg-green-500 shadow-lg shadow-green-500/50 animate-pulse"></div>
-                <div class="font-semibold text-lg">Education Wing</div>
-              </div>
-              <div class="text-base text-gray-500 mb-3">Education</div>
-              <div class="text-sm font-medium text-green-600 bg-green-50 px-3 py-1.5 rounded-full inline-block">● Online</div>
-            </div>
-            <div class="bg-white rounded-xl p-6 border-2 border-gray-200 shadow-lg hover:shadow-xl transition-shadow">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-4 h-4 rounded-full bg-gray-400 shadow-lg shadow-gray-400/50"></div>
-                <div class="font-semibold text-lg">Governance Wing</div>
-              </div>
-              <div class="text-base text-gray-500 mb-3">Governance</div>
-              <div class="text-sm font-medium text-gray-600 bg-gray-50 px-3 py-1.5 rounded-full inline-block">● Offline</div>
-            </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Card 1 -->
+        <article class="card-lab p-7 border-t-4 border-t-amber-600 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs font-bold text-amber-700 uppercase tracking-wider mb-3">01 / TALENT RETENTION</div>
+            <h3 class="text-xl font-bold text-lab-obsidian mb-3">
+              Keep Central Valley Talent Rooted Locally
+            </h3>
+            <p class="text-sm text-lab-muted leading-relaxed">
+              Local high school and college students (COS, Fresno State, UC Merced) shouldn't have to leave the Valley—or pay thousands in cloud API fees—to train models, build robotics, and master modern AI engineering.
+            </p>
           </div>
-        </section>
-      </div>
+          <div class="mt-6 pt-4 border-t border-paper-border font-mono text-[11px] text-lab-subtle">
+            COS • Fresno State • UC Merced • Local High Schools
+          </div>
+        </article>
 
-      <ScrollReveal>
-        <div class="text-center mt-12">
-          <a href="/committee" class="btn-primary text-lg px-10 py-4">
-            Learn About Our Framework
-          </a>
-        </div>
-      </ScrollReveal>
+        <!-- Card 2 -->
+        <article class="card-lab p-7 border-t-4 border-t-emerald-600 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3">02 / DATA SOVEREIGNTY</div>
+            <h3 class="text-xl font-bold text-lab-obsidian mb-3">
+              Keep Community &amp; Family Data Under Local Lock and Key
+            </h3>
+            <p class="text-sm text-lab-muted leading-relaxed">
+              When small businesses, local nonprofits, and families rely on centralized cloud AI, their most sensitive records flow out of the region. We teach practical digital sovereignty using open-weight models running on local iron.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper-border font-mono text-[11px] text-lab-subtle">
+            Local Weights • Volatile-RAM Inference • Zero Cloud Leakage
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card-lab p-7 border-t-4 border-t-lab-obsidian flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs font-bold text-lab-obsidian uppercase tracking-wider mb-3">03 / HARDWARE STEWARDSHIP</div>
+            <h3 class="text-xl font-bold text-lab-obsidian mb-3">
+              Turn Retired Enterprise Hardware Into Regional Infrastructure
+            </h3>
+            <p class="text-sm text-lab-muted leading-relaxed">
+              Instead of watching data-center servers get shredded for e-waste, we redeploy donated multi-GPU nodes right here in Visalia—creating a self-sustaining community compute commons.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-paper-border font-mono text-[11px] text-lab-subtle">
+            IRS Form 8283 • NIST SP 800-88 • Multi-GPU Commons
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <Footer />
-</Layout>
-<!-- DEPLOYMENT FIX 1771714877 -->
+  <!-- SECTION 2: THE TWO-PRONGED FLYWHEEL (2-COLUMN SPLIT) -->
+  <section class="section-lab bg-paper">
+    <div class="container-lab">
+      <div class="max-w-3xl mb-12">
+        <span class="eyebrow-tag bg-slate-200/70 text-lab-obsidian border border-paper-strong mb-4">
+          How aBotSpot 2.0 Operates
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-lab-obsidian tracking-tight mb-4">
+          The Two-Pronged Flywheel
+        </h2>
+        <p class="text-lab-muted text-base sm:text-lg leading-relaxed">
+          Our operating structure pairs grassroots AI literacy with corporate IT hardware stewardship—creating durable regional compute without burning donor dollars on recurring cloud subscriptions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Prong 1 -->
+        <div class="card-lab p-8 sm:p-10 bg-white flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                Prong 1 • Public Mission
+              </span>
+              <span class="font-mono text-xs font-bold text-emerald-700">≥85% Cluster Capacity</span>
+            </div>
+
+            <h3 class="text-2xl font-bold text-lab-obsidian mb-4">
+              Public AI Literacy &amp; Maker Lab (≥85% Cluster Capacity)
+            </h3>
+
+            <p class="text-sm sm:text-base text-lab-muted leading-relaxed mb-6">
+              At least 85% of our cluster capacity and physical lab hours are permanently dedicated to free <em>"AI Without the Cloud"</em> workshops, low-cost student fellowships ($0–$15/mo, 100% scholarship-waivable), maker memberships, and regional nonprofit AI sprints.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-emerald-700 font-bold" aria-hidden="true">+</span>
+                <span>Free monthly <em>"AI Without the Cloud"</em> community clinics</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-emerald-700 font-bold" aria-hidden="true">+</span>
+                <span>Student cohorts ($0–$15/mo, 100% scholarship-waivable)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-emerald-700 font-bold" aria-hidden="true">+</span>
+                <span>Builder memberships &amp; Central Valley nonprofit AI sprints</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-paper-border">
+            <a href="/programs" class="btn-lab-primary w-full sm:w-auto">
+              <span>View All 4 Program Tiers</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Prong 2 -->
+        <div class="card-lab p-8 sm:p-10 bg-lab-obsidian text-slate-200 border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-400/30 px-3 py-1 rounded-full">
+                Prong 2 • Sustainability Engine
+              </span>
+              <span class="font-mono text-xs font-bold text-amber-400">~$24.4k–$50k/yr Budget</span>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white mb-4">
+              Enterprise Hardware &amp; Sustaining Patronage
+            </h3>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+              Corporate IT hardware donations (IRS Form 8283) and sustaining patrons underwrite our lean Visalia lab budget (~$24.4k–$50k/year covering local lab space, power, student hardware kits, and community programs) with zero recurring cloud API rent.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-amber-400 font-bold" aria-hidden="true">+</span>
+                <span>In-kind GPU server donations with NIST SP 800-88 wipe &amp; Form 8283</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-amber-400 font-bold" aria-hidden="true">+</span>
+                <span>Qualified Corporate Sponsorships (IRC § 513(i)) &amp; DAF grants</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-amber-400 font-bold" aria-hidden="true">+</span>
+                <span>Strict &lt;15% cap &amp; dual-track separation with Stateless.id</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-slate-800 flex flex-wrap gap-3">
+            <a href="/donate" class="btn-lab-accent w-full sm:w-auto">
+              <span>Donate Hardware or Become a Patron</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/governance" class="inline-flex items-center justify-center px-5 py-3 rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-800 text-sm font-semibold transition-colors w-full sm:w-auto">
+              <span>Read Our Guardrails</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
